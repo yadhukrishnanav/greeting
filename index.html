@@ -939,7 +939,31 @@ License-Reference: /usr/share/common-licenses/GPL-3
         }
     </style>
 </head>
-<body>
+<body><dialog id="gift" aria-label="Birthday surprise" style="position:fixed;inset:0;margin:auto;background:#0d0d0f;color:white;border:none;width:100%;max-width:none;height:100%;max-height:none;text-align:center;padding:0">
+<style>
+#gift::backdrop{background:#0d0d0f}body:has(#gift[open]){overflow:hidden}
+#gift button{background:none;border:none;color:white;cursor:pointer}
+#gift form{min-height:100%;display:grid;place-items:center;padding:18px}
+#gift form:before,#gift form:after{content:"";position:absolute;left:0;right:0;height:9px;background:linear-gradient(90deg,#B54A28 17%,#8D9A38 17% 34%,#3B8B82 34% 50%,#223A70 50% 67%,#B8424B 67% 84%,#7A6A8C 84%)}
+#gift form:before{top:0}#gift form:after{bottom:0}
+#gift svg{display:block;margin:0 auto 24px;width:min(45vw,180px)}
+#gift button,#gift h2{font:700 clamp(22px,5vw,32px) Oswald,sans-serif}
+#receipt{max-width:90vw;max-height:69dvh;margin:14px auto 0;border-radius:16px}
+#gift #dismiss{position:absolute;top:16px;right:12px;width:48px;height:48px;font:36px sans-serif}
+#reveal{padding:50px 0 20px;animation:popgift .32s ease-out}
+@keyframes popgift{from{opacity:0;transform:scale(.88)}}
+</style>
+<form method="dialog"><button id="unwrap" type="button"><svg viewBox="0 0 160 160" aria-hidden="true"><path fill="none" stroke="#f6b453" stroke-width="9" d="M80 49C-6 39 62 -32 80 49C98 -32 166 39 80 49Z"/><path fill="#3b8b82" d="M19 78H141V150H19Z"/><path fill="#b8424b" d="M10 48H150V74H10Z"/><path fill="#f6b453" d="M69 48H91V150H69Z"/></svg>Tap to unbox</button>
+<div hidden id="reveal"><button id="dismiss" aria-label="Close and open birthday greeting">×</button><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#3b8b82"/><path d="M26 51L43 67L75 33" stroke="white" stroke-width="7" fill="none"/></svg><h2>Gift credited to your account</h2><img hidden id="receipt" alt="Gift receipt"><p id="giftNote"></p></div></form></dialog>
+<script>
+(()=>{
+const g=document.getElementById('gift'),u=document.getElementById('unwrap'),r=document.getElementById('receipt');
+g.showModal();
+g.onclose=()=>{if(document.readyState==='complete')playBurstAnimation()};
+u.onclick=async()=>{
+u.hidden=true;document.getElementById('reveal').hidden=false;document.getElementById('dismiss').focus();
+document.getElementById('giftNote').textContent='';
+};})();</script>
 
     <!-- Subtle matte print grain -->
     <div class="print-grain" aria-hidden="true"></div>
@@ -1413,7 +1437,7 @@ License-Reference: /usr/share/common-licenses/GPL-3
         window.onload = function () {
             buildVerticalBars();
             renderGrid();
-            setTimeout(playBurstAnimation, 150);
+            if(!document.getElementById('gift').open)setTimeout(playBurstAnimation, 150);
 
             // Replay button
             document.getElementById('replay-btn').addEventListener('click', () => {
